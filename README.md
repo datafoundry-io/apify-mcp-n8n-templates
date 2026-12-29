@@ -9,6 +9,7 @@ Public documentation, **Model Context Protocol (MCP)** integration guides, and r
 | Actor | Use Case | Apify Store | Hosted MCP Endpoint | Guide & n8n Template |
 | :--- | :--- | :--- | :--- | :--- |
 | **`ats-hiring-delta-monitor`** | Stateful hiring-signal monitor for Greenhouse, Lever & Ashby (`opened`, `closed`, `compensation_changed`) | [Apify Store](https://apify.com/datafoundry-io/ats-hiring-delta-monitor) | `https://mcp.apify.com/?actors=datafoundry-io/ats-hiring-delta-monitor` | [README](./ats-hiring-delta-monitor/README.md) · [n8n Workflow](./ats-hiring-delta-monitor/examples/n8n-workflow.json) |
+| **`placsp-spain-procurement-monitor`** | Spain public procurement & sub-threshold minor contracts monitor (PLACSP 643/1044/1143) with CPV/NUTS/budget filters & awardee NIF/CIF | [Apify Store](https://apify.com/datafoundry-io/placsp-spain-procurement-monitor) | `https://mcp.apify.com/?actors=datafoundry-io/placsp-spain-procurement-monitor` | [README](./placsp-spain-procurement-monitor/README.md) · [n8n Workflow](./placsp-spain-procurement-monitor/examples/n8n-workflow.json) |
 
 ## Quick Start
 

@@ -1,0 +1,150 @@
+{
+  "name": "PLACSP Spain Procurement Monitor -> Filter -> Slack & CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "placsp-spain-tenders",
+        "options": {}
+      },
+      "id": "b1f4e8c0-1a2b-4c3d-9e5f-000000000001",
+      "name": "Apify Run Succeeded Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.body.resource.defaultDatasetId }}/items?clean=true&format=json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "b1f4e8c0-1a2b-4c3d-9e5f-000000000002",
+      "name": "Fetch Dataset Items",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-delta-new",
+              "leftValue": "={{ $json.deltaType }}",
+              "rightValue": "new",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-budget-min",
+              "leftValue": "={{ $json.budgetExclVatEur ?? 0 }}",
+              "rightValue": 10000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1f4e8c0-1a2b-4c3d-9e5f-000000000003",
+      "name": "Filter Qualified New Tenders",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 320]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "spain-public-tenders",
+          "mode": "name"
+        },
+        "text": "=*New PLACSP Tender ({{ $json.feed }})*\n*Title:* {{ $json.title }}\n*Authority:* {{ $json.contractingAuthority || 'N/A' }} ({{ $json.authorityNif || 'N/A' }})\n*CPV:* {{ ($json.cpvCodes || []).join(', ') || 'N/A' }} | *NUTS:* {{ $json.nutsCode || 'N/A' }}\n*Budget (ex. VAT):* €{{ $json.budgetExclVatEur ?? 'N/A' }} | *Deadline:* {{ $json.submissionDeadline || 'N/A' }}\n*Awardee:* {{ $json.awardeeName || 'Open / Pending' }} {{ $json.awardeeNif ? '(' + $json.awardeeNif + ')' : '' }}\n*Link:* {{ $json.tenderUrl }}",
+        "otherOptions": {}
+      },
+      "id": "b1f4e8c0-1a2b-4c3d-9e5f-000000000004",
+      "name": "Send Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [960, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-crm.example.com/webhooks/placsp-tenders",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "b1f4e8c0-1a2b-4c3d-9e5f-000000000005",
+      "name": "Push Lead to CRM Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 420]
+    }
+  ],
+  "connections": {
+    "Apify Run Succeeded Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch Dataset Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Dataset Items": {
+      "main": [
+        [
+          {
+            "node": "Filter Qualified New Tenders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Qualified New Tenders": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Push Lead to CRM Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": ["apify", "placsp", "spain", "procurement", "b2b"]
+}
