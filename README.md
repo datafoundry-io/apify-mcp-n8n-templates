@@ -1,0 +1,17 @@
+# datafoundry-io — Apify Actors, MCP Servers & n8n Templates
+
+Public documentation, **Model Context Protocol (MCP)** integration guides, and ready-to-import **n8n** workflow templates for Apify Actors built by **datafoundry-io**.
+
+> Source code for each Actor lives in a private repository; this repository contains only public guides and automation templates.
+
+## Available Actors
+
+| Actor | Use Case | Apify Store | Hosted MCP Endpoint | Guide & n8n Template |
+| :--- | :--- | :--- | :--- | :--- |
+| **`ats-hiring-delta-monitor`** | Stateful hiring-signal monitor for Greenhouse, Lever & Ashby (`opened`, `closed`, `compensation_changed`) | [Apify Store](https://apify.com/datafoundry-io/ats-hiring-delta-monitor) | `https://mcp.apify.com/?actors=datafoundry-io/ats-hiring-delta-monitor` | [README](./ats-hiring-delta-monitor/README.md) · [n8n Workflow](./ats-hiring-delta-monitor/examples/n8n-workflow.json) |
+
+## Quick Start
+
+1. Browse the Actor folder you want to integrate.
+2. Connect the hosted MCP URL directly in Claude, Cursor, Windsurf, or LangGraph using your Apify API token.
+3. For automated alerts, copy the JSON file inside `examples/n8n-workflow.json` and paste it directly onto your n8n canvas (`Ctrl+V` / `Cmd+V`).
