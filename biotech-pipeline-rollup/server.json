@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.datafoundry-io/biotech-pipeline-rollup",
+  "title": "Biotech Clinical Trials & FDA Pipeline Monitor",
+  "description": "ClinicalTrials.gov v2 + openFDA NDA/BLA & recalls monitor with stateful catalyst deltas.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/datafoundry-io/biotech-pipeline-rollup",
+  "repository": {
+    "url": "https://github.com/datafoundry-io/apify-mcp-n8n-templates",
+    "source": "github",
+    "subfolder": "biotech-pipeline-rollup"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=datafoundry-io/biotech-pipeline-rollup",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in Bearer format (Bearer <APIFY_API_TOKEN>)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
