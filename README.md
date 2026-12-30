@@ -10,6 +10,7 @@ Public documentation, **Model Context Protocol (MCP)** integration guides, and r
 | :--- | :--- | :--- | :--- | :--- |
 | **`ats-hiring-delta-monitor`** | Stateful hiring-signal monitor for Greenhouse, Lever & Ashby (`opened`, `closed`, `compensation_changed`) | [Apify Store](https://apify.com/datafoundry-io/ats-hiring-delta-monitor) | `https://mcp.apify.com/?actors=datafoundry-io/ats-hiring-delta-monitor` | [README](./ats-hiring-delta-monitor/README.md) · [n8n Workflow](./ats-hiring-delta-monitor/examples/n8n-workflow.json) |
 | **`placsp-spain-procurement-monitor`** | Spain public procurement & sub-threshold minor contracts monitor (PLACSP 643/1044/1143) with CPV/NUTS/budget filters & awardee NIF/CIF | [Apify Store](https://apify.com/datafoundry-io/placsp-spain-procurement-monitor) | `https://mcp.apify.com/?actors=datafoundry-io/placsp-spain-procurement-monitor` | [README](./placsp-spain-procurement-monitor/README.md) · [n8n Workflow](./placsp-spain-procurement-monitor/examples/n8n-workflow.json) |
+| **`fmcsa-fleet-safety-delta`** | US DOT / FMCSA carrier census, 24-month inspections/OOS & crashes delta monitor with automatic sole-proprietor PII redaction | [Apify Store](https://apify.com/datafoundry-io/fmcsa-fleet-safety-delta) | `https://mcp.apify.com/?actors=datafoundry-io/fmcsa-fleet-safety-delta` | [README](./fmcsa-fleet-safety-delta/README.md) · [n8n Workflow](./fmcsa-fleet-safety-delta/examples/n8n-workflow.json) |
 
 ## Quick Start
 

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.datafoundry-io/fmcsa-fleet-safety-delta",
+  "title": "FMCSA Fleet Safety Delta Monitor",
+  "description": "US DOT/FMCSA carrier delta monitor: 24m OOS, crashes, PII redaction & Pay-Per-Event.",
+  "version": "0.1.2",
+  "websiteUrl": "https://apify.com/datafoundry-io/fmcsa-fleet-safety-delta",
+  "repository": {
+    "url": "https://github.com/datafoundry-io/apify-mcp-n8n-templates",
+    "source": "github",
+    "subfolder": "fmcsa-fleet-safety-delta"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=datafoundry-io/fmcsa-fleet-safety-delta",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in Bearer format (Bearer <APIFY_API_TOKEN>)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

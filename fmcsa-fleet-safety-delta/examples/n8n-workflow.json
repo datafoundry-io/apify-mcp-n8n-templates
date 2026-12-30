@@ -1,0 +1,150 @@
+{
+  "name": "FMCSA Fleet Safety Delta Monitor -> Filter -> Slack & CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fmcsa-fleet-safety-delta",
+        "options": {}
+      },
+      "id": "f3a1c2d0-1111-4444-8888-000000000001",
+      "name": "Apify Run Succeeded Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.body.resource.defaultDatasetId }}/items?clean=true&format=json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "f3a1c2d0-1111-4444-8888-000000000002",
+      "name": "Fetch Dataset Items",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-safety-alert",
+              "leftValue": "={{ $json.deltaType }}",
+              "rightValue": "safety_alert",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-new-carrier",
+              "leftValue": "={{ $json.deltaType }}",
+              "rightValue": "new_carrier",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "f3a1c2d0-1111-4444-8888-000000000003",
+      "name": "Filter Safety Alerts & New Carriers",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 320]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "carrier-compliance-alerts",
+          "mode": "name"
+        },
+        "text": "=*FMCSA {{ $json.deltaType.toUpperCase() }} — USDOT {{ $json.dotNumber }}*\n*Carrier:* {{ $json.legalName }} ({{ $json.mcNumber || 'No MC' }})\n*State:* {{ $json.phyState || 'N/A' }} | *Status:* {{ $json.operatingStatus }} | *Power Units:* {{ $json.powerUnits ?? 'N/A' }}\n*Changed:* {{ ($json.changedFields || []).join(', ') || 'initial' }}\n*24m Inspections / Veh OOS / Drv OOS:* {{ $json.inspections24m ?? 'N/A' }} / {{ $json.vehicleOos24m ?? 'N/A' }} / {{ $json.driverOos24m ?? 'N/A' }}\n*24m Crashes / Fatal:* {{ $json.crashes24m ?? 'N/A' }} / {{ $json.fatalCrashes24m ?? 'N/A' }}\n*Enrichment:* {{ $json.enrichmentStatus }} | *PII Redacted:* {{ $json.piiRedacted }}\n*SAFER:* {{ $json.saferSnapshotUrl }}",
+        "otherOptions": {}
+      },
+      "id": "f3a1c2d0-1111-4444-8888-000000000004",
+      "name": "Send Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [960, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-crm.example.com/webhooks/fmcsa-carriers",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "f3a1c2d0-1111-4444-8888-000000000005",
+      "name": "Push Carrier to CRM Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 420]
+    }
+  ],
+  "connections": {
+    "Apify Run Succeeded Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch Dataset Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Dataset Items": {
+      "main": [
+        [
+          {
+            "node": "Filter Safety Alerts & New Carriers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Safety Alerts & New Carriers": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Push Carrier to CRM Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000003",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": ["apify", "fmcsa", "usdot", "freight", "compliance", "b2b"]
+}
